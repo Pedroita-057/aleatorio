@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pedido de Namoro ❤️</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body{
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background: linear-gradient(135deg, #d1cccd, #ff8fab);
+      padding:20px;
+    }
+
+    .card{
+      width:100%;
+      max-width:350px;
+      background:white;
+      border-radius:20px;
+      padding:30px 20px;
+      text-align:center;
+      box-shadow:0 10px 30px rgba(0,0,0,0.2);
+      animation: aparecer 1s ease;
+    }
+
+    @keyframes aparecer{
+      from{
+        opacity:0;
+        transform:translateY(30px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    h1{
+      color:#ff3366;
+      margin-bottom:15px;
+      font-size:28px;
+    }
+
+    p{
+      color:#555;
+      margin-bottom:25px;
+      font-size:16px;
+      line-height:1.5;
+    }
+
+    button{
+      background:#ff3366;
+      color:white;
+      border:none;
+      padding:15px 25px;
+      border-radius:12px;
+      font-size:18px;
+      cursor:pointer;
+      width:100%;
+      transition:0.3s;
+      margin-top:10px;
+    }
+
+    button:hover{
+      background:#e6004c;
+      transform:scale(1.03);
+    }
+
+    .mensagem{
+      margin-top:25px;
+      font-size:22px;
+      color:#ff3366;
+      display:none;
+      animation:fade 1s ease;
+    }
+
+    @keyframes fade{
+      from{
+        opacity:0;
+      }
+      to{
+        opacity:1;
+      }
+    }
+
+    .heart{
+      font-size:50px;
+      margin-bottom:15px;
+    }
+
+    #btnSim{
+      display:none;
+    }
+
+    @media (max-width:400px){
+      h1{
+        font-size:24px;
+      }
+
+      button{
+        font-size:16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+
+    <div class="heart"></div>
+
+    <h1>Opa, senhorita Verônica </h1>
+
+    <p>
+      Clique no botão abaixo 👇
+    </p>
+
+    <button onclick="aceitar()">
+      Clique aqui!
+    </button>
+
+    <div class="mensagem" id="pedido">
+     <p>Desde que você apareceu, meus dias ficaram melhores, então...</p>  
+     ❤️ Namora comigo? ❤️
+    </div>
+
+    <button onclick="confirmar()" id="btnSim">
+      Simm ❤️
+    </button>
+
+    <div class="mensagem" id="final">
+      ❤️ Agora somos oficialmente namorados ❤️
+    </div>
+
+  </div>
+
+  <script>
+
+    function aceitar(){
+      document.getElementById("pedido").style.display = "block";
+      document.getElementById("btnSim").style.display = "block";
+    }
+
+    function confirmar(){
+      document.getElementById("final").style.display = "block";
+    }
+
+  </script>
+
+</body>
+</html>
